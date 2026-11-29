@@ -1,9 +1,6 @@
 # ![JellyGlance](../project-logo.png){ .page-brand } Blobbo
 
-Blobbo is the small jellyfish that floats in the corner of the dashboard. It answers questions about your server, links to the right page and, from 1.4.2-beta, wears seasonal outfits and costumes.
-
-!!! info "Beta feature"
-    Blobbo costumes and the expanded Q&A ship on the **1.4.2-beta** line. Behaviour may still change before the stable release.
+Blobbo is the small jellyfish that floats in the corner of the dashboard. It answers questions about your server, links to the right page and wears seasonal outfits and costumes.
 
 ## Open Blobbo
 

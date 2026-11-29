@@ -81,4 +81,4 @@ Use the webhook's test action and inspect delivery history. For API widgets, che
 
 ## Ask for help
 
-Include a short reproduction, expected and actual results, deployment type, version, and sanitized log excerpt. Report application problems in the [application issue tracker](https://github.com/Nerdy-Technician/JellyGlance/issues), or documentation problems in [JellyGlance/Documentation](https://github.com/JellyGlance/Documentation/issues/new/choose).
+Include a short reproduction, expected and actual results, deployment type, version, and sanitized log excerpt. Report application problems in the [application issue tracker](https://github.com/JellyGlance/Server/issues), or documentation problems in [JellyGlance/Documentation](https://github.com/JellyGlance/Documentation/issues/new/choose).

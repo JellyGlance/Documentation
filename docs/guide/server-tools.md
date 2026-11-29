@@ -2,9 +2,6 @@
 
 Admin tools under **Server** for library gaps, job scheduling and plain-language troubleshooting.
 
-!!! info "Beta feature"
-    Available on the **1.4.2-beta** line. Behaviour may still change before the stable release.
-
 ## Incomplete season hunter {#incomplete-seasons}
 
 **Open:** Server → Incomplete Seasons

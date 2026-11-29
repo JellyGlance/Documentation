@@ -30,7 +30,7 @@ Docker mounts `./config` to `/app/config` and `./backups` to `/app/backups`, mak
 
 ## Local Development
 
-These commands run in the [JellyGlance application repository](https://github.com/Nerdy-Technician/JellyGlance), not this documentation project. Clone that repository first.
+These commands run in the [JellyGlance application repository](https://github.com/JellyGlance/Server), not this documentation project. Clone that repository first.
 
 ```sh
 npm install

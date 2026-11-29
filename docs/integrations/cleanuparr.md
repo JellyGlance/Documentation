@@ -2,9 +2,6 @@
 
 See Cleanuparr's strikes, removals, cleaned downloads, and download client and arr health on the Downloads page, and stop duplicate stuck-download alerts for items Cleanuparr is already handling.
 
-!!! info "Beta feature"
-    Available on the **1.4.2-beta** line.
-
 ## Before you begin
 
 - Finish Cleanuparr's own setup and confirm its UI loads.
