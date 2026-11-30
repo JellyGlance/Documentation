@@ -2,9 +2,6 @@
 
 The Libraries page gives admins a view of where disk space goes and how fast it is filling.
 
-!!! info "Beta feature"
-    Available on the **1.4.2-beta** line. Behaviour may still change before the stable release.
-
 ## Disk-fill forecast {#disk-forecast}
 
 **Open:** Libraries (admins only). The forecast is at the top of the page.

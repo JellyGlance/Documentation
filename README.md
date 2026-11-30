@@ -17,9 +17,9 @@
 
 <p align="center">
   <a href="https://jellyglance.com/"><strong>Website</strong></a> ·
-  <a href="http://docs.jellyglance.com/"><strong>Explore the docs</strong></a> ·
+  <a href="https://docs.jellyglance.com/"><strong>Explore the docs</strong></a> ·
   <a href="https://github.com/JellyGlance/Documentation"><strong>Docs repository</strong></a> ·
-  <a href="https://github.com/Nerdy-Technician/JellyGlance"><strong>JellyGlance</strong></a> ·
+  <a href="https://github.com/JellyGlance/Server"><strong>JellyGlance</strong></a> ·
   <a href="https://github.com/JellyGlance/Documentation/issues"><strong>Documentation feedback</strong></a> ·
   <a href="https://discord.gg/dMGhv8j2kx"><strong>Discord</strong></a>
 </p>

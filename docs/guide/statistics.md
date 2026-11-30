@@ -2,9 +2,6 @@
 
 Statistics and Insights show how your household watches: when, what and on which devices.
 
-!!! info "Beta feature"
-    Available on the **1.4.2-beta** line. Behaviour may still change before the stable release.
-
 ## Watching heat map {#heat-map}
 
 **Open:** Statistics → Play Count or Watch Duration

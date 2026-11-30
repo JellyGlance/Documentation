@@ -15,7 +15,7 @@ Use Docker Compose v2 (`docker compose`, with a space). The legacy Python `docke
 The stack starts:
 
 - `jellyglance`, the combined API and web app
-- `jellyglance-db`, PostgreSQL 16
+- `jellyglance-db`, PostgreSQL 18
 
 Open the app at `http://localhost:3000`.
 
@@ -36,7 +36,9 @@ The included compose file uses the published GHCR image and mounts simple host f
 | `./config` | `/app/config` | Runtime config files and future local app settings |
 | `./backups` | `/app/backups` | Backup exports and restore uploads |
 
-PostgreSQL data stays in the `postgres-data` volume. Use JellyGlance backups before deleting that volume.
+PostgreSQL data stays in the `postgres-data` volume, mounted at `/var/lib/postgresql`. Postgres 18 stores its files in `/var/lib/postgresql/18/docker` inside that mount, so do not point the volume at the old `/var/lib/postgresql/data` path. Use JellyGlance backups before deleting that volume.
+
+Already running Postgres 16 or 17? Changing the image tag does not upgrade the data. Follow [Upgrade PostgreSQL to 18](updates.md#upgrade-postgresql).
 
 ## HTTPS and reverse proxy
 
@@ -52,7 +54,7 @@ docker compose up -d
 In the JellyGlance application checkout, if you build locally from source, rebuild the JellyGlance image after pulling code:
 
 ```sh
-docker build -t ghcr.io/nerdy-technician/jellyglance:local .
+docker build -t ghcr.io/jellyglance/server:local .
 
 ```
 
@@ -61,7 +63,7 @@ To build the same multi-architecture image manifest published by CI, use Docker 
 ```sh
 docker buildx build \
   --platform linux/amd64,linux/arm64,linux/arm/v7 \
-  -t ghcr.io/nerdy-technician/jellyglance:local \
+  -t ghcr.io/jellyglance/server:local \
   .
 ```
 
@@ -88,7 +90,7 @@ Stuck after first-run or a proxy hop? See the [FAQ](../guide/faq.md).
 The Docker workflow publishes GHCR images from `main` and release tags for `linux/amd64`, `linux/arm64`, and `linux/arm/v7` (armhf):
 
 ```text
-ghcr.io/nerdy-technician/jellyglance
+ghcr.io/jellyglance/server
 ```
 
 ## Update planning
