@@ -118,6 +118,7 @@ nav:
       - Server tools: guide/server-tools.md
       - Notifications: operations/notifications.md
       - Dashboard widgets: operations/widgets.md
+      - Android app: guide/android-app.md
   - Operations:
       - Updates and recovery: operations/updates.md
       - Backup and restore: operations/backup-restore.md
