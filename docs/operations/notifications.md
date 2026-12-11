@@ -80,9 +80,6 @@ Available event choices come from the application's event picker. Review quiet h
 
 ## Outbound webhook rules {#webhook-rules}
 
-!!! info "Beta feature"
-    Available on the **1.4.2-beta** line.
-
 **Open:** Settings → Notifications → outbound webhook rules
 
 Rules send a JSON `POST` to Home Assistant, ntfy, Discord or any URL when a trigger fires.

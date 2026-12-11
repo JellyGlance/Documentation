@@ -201,7 +201,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Images are on `ghcr.io/nerdy-technician/jellyglance` for `linux/amd64`, `linux/arm64`, and `linux/arm/v7`.
+Images are on `ghcr.io/jellyglance/server` for `linux/amd64`, `linux/arm64`, and `linux/arm/v7`.
 
 `docker-compose` (v1, with a hyphen) can crash on modern Docker with `KeyError: 'id'`. Use `docker compose`.
 
@@ -220,7 +220,7 @@ Images are on `ghcr.io/nerdy-technician/jellyglance` for `linux/amd64`, `linux/a
 Start with the [troubleshooting hub](troubleshooting.md), then share what you tried and any relevant error messages. Remove passwords, API keys, and tokens before sharing logs.
 
 [![Discord](../icons/selfhst/discord.svg){ .button-brand } Ask in Discord](https://discord.gg/dMGhv8j2kx){ .md-button .md-button--primary }
-[![GitHub](../icons/brands/github.svg){ .button-brand } Open an issue](https://github.com/Nerdy-Technician/JellyGlance/issues){ .md-button }
+[![GitHub](../icons/brands/github.svg){ .button-brand } Open an issue](https://github.com/JellyGlance/Server/issues){ .md-button }
 
 </div>
 

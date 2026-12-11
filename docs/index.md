@@ -10,7 +10,7 @@ Learn how to install JellyGlance, connect Jellyfin or Emby, and manage your medi
 
 [Live documentation ↗](http://docs.jellyglance.com/)
 [JellyGlance website ↗](https://jellyglance.com/)
-[Application repo ↗](https://github.com/Nerdy-Technician/JellyGlance)
+[Application repo ↗](https://github.com/JellyGlance/Server)
 [Documentation repo ↗](https://github.com/JellyGlance/Documentation)
 
 </div>
@@ -88,6 +88,6 @@ The [frequently asked questions](guide/faq.md) cover common installation and con
 - [Homepage or Homarr returns 403](guide/faq.md#widgets)
 - [Reverse proxy configuration](operations/reverse-proxy.md)
 
-For further help, ask in [Discord](https://discord.gg/dMGhv8j2kx) or [open an issue on GitHub](https://github.com/Nerdy-Technician/JellyGlance/issues).
+For further help, ask in [Discord](https://discord.gg/dMGhv8j2kx) or [open an issue on GitHub](https://github.com/JellyGlance/Server/issues).
 
 Documentation correction or suggestion? [Open a documentation issue](https://github.com/JellyGlance/Documentation/issues/new/choose).

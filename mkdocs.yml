@@ -1,8 +1,8 @@
 site_name: JellyGlance Docs
 site_description: Your Jellyfin command center. Installation, integrations, and everyday operations.
-site_url: !ENV [SITE_URL, 'http://docs.jellyglance.com/']
-repo_url: https://github.com/Nerdy-Technician/JellyGlance
-repo_name: JellyGlance
+site_url: !ENV [SITE_URL, 'https://docs.jellyglance.com/']
+repo_url: https://github.com/JellyGlance/Server
+repo_name: JellyGlance/Server
 edit_uri: https://github.com/JellyGlance/Documentation/edit/main/docs/
 strict: true
 use_directory_urls: true
@@ -60,7 +60,7 @@ extra_css:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/Nerdy-Technician/JellyGlance
+      link: https://github.com/JellyGlance/Server
       name: JellyGlance application on GitHub
     - icon: material/book-open-page-variant
       link: https://github.com/JellyGlance/Documentation

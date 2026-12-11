@@ -38,7 +38,7 @@ The tab is labeled Jellyfin. It uses whichever media server JellyGlance is conne
 
 ## Trakt {#trakt}
 
-1. Create a Trakt application at [trakt.tv/oauth/applications](https://trakt.tv/oauth/applications/new) with redirect URI `urn:ietf:wg:oauth:2.0:oob`.
+1. Create a Trakt application at [developer.trakt.tv](https://developer.trakt.tv/apps/new) with redirect URI `urn:ietf:wg:oauth:2.0:oob`.
 2. In JellyGlance, open **Settings → Imports → Trakt** and save the client ID and client secret.
 3. Link each Trakt account to one Jellyfin or Emby user. Sign-in is a short code entered on trakt.tv.
 4. Import that account, or upload a Trakt export and preview it first.

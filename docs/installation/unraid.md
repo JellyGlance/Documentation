@@ -13,7 +13,7 @@ See [Docker](../operations/docker.md) for the compose file and the [FAQ](../guid
 
 ## Unraid
 
-Install from [JellyGlance on Unraid Community Apps](https://ca.unraid.net/apps/jellyglance-19yd57n0cdzexj).
+Install from [JellyGlance on Unraid Community Apps](https://ca.unraid.net/apps/jellyglance-0pw2gvx1gtx74p).
 
 Use the official image from GitHub Container Registry (`ghcr.io`) matching the [Docker](../operations/docker.md) compose file. Map:
 

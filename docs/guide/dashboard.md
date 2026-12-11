@@ -50,9 +50,6 @@ Admins see a chip on each transcoding stream, such as **Transcode: Subtitle burn
 
 Removing a download, re-grabbing a new copy or purging an item checks Active Sessions first. If someone is playing that title, JellyGlance shows who and on which device, and you can cancel or carry on anyway. This is a soft lock: it warns, it does not block.
 
-!!! info "Beta feature"
-    Session wall, the transcode explainer and the watching heads-up ship on the **1.4.2-beta** line.
-
 ### 4. Operational alerts {#alerts}
 
 The operations area brings attention to pending requests, health checks, and backup age. The editor exposes alert thresholds such as backup days, pending requests, missing posters, stream cap, and transcode cap. **Restore alerts** clears dismissed-alert preferences.
