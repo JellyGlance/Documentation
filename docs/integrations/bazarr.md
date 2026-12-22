@@ -44,6 +44,16 @@ Show subtitle automation health next to the rest of the media stack. Bazarr does
 
 Subtitle languages, providers, and Sonarr or Radarr links stay in Bazarr. JellyGlance reads status; it does not edit those settings.
 
+## Pair Bazarr with Sonarr and Radarr instances {#pairing}
+
+If you run more than one Bazarr, for example one per Sonarr and Radarr pair, add each with **Add instance** on **Settings → Integrations → Arr Apps** and tell JellyGlance which instances it serves.
+
+1. Open the Bazarr card. **Serves** lists your connected Sonarr and Radarr instances.
+2. Tick the instances this Bazarr is set up for. Leave all unticked if it serves everything.
+3. Save the integration.
+
+Every connected Bazarr is used. Subtitle searches from [Subtitle and audio gaps](../guide/server-tools.md#subtitle-gaps) try paired Bazarrs first, and skip a Bazarr paired only with the other kind, such as a Sonarr-only Bazarr for a movie. On **Automation Health**, the **Arr instances** panel shows each Bazarr with its version, its own health warnings, and the instances it is paired with. Bazarr issues read as `<path>: <issue>`.
+
 ## Common connection problems
 
 | Symptom | Next check |
