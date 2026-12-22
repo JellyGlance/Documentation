@@ -8,6 +8,7 @@ Blobbo is the small jellyfish that floats in the corner of the dashboard. It ans
 - Look for the **Ask Blobbo** button beside the heading on each page. Ask Blobbo to explain the page you are on.
 - Show or hide Blobbo under **Settings → General**.
 - With reduced motion turned on, Blobbo stays still and shows a small badge instead of animating.
+- **Reduce motion & effects** under **Settings → General** controls this for the browser you are using. **Automatic (follow my device)** uses your device's reduced-motion setting; **On** stops Blobbo's idle animation and turns off background blur, glows, and shimmering placeholders; **Off** keeps full effects. Turning it on helps on older graphics cards and laptops on battery.
 
 ## Ask about your server {#qa}
 
