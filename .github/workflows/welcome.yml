@@ -40,8 +40,6 @@ jobs:
 
       - name: Post welcome
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          ACTIONS_TOKEN: ${{ github.token }}
         with:
           github-token: ${{ steps.bot.outputs.token }}
           script: |
@@ -164,7 +162,7 @@ jobs:
             // Issues: make sure the maintainer is assigned (PRs are assigned by PR Labeler).
             if (issue && !(issue.assignees || []).some((a) => a.login === MAINTAINER)) {
               try {
-                await getOctokit(process.env.ACTIONS_TOKEN).rest.issues.addAssignees({
+                await github.rest.issues.addAssignees({
                   owner, repo, issue_number: number, assignees: [MAINTAINER],
                 });
               } catch (error) {
@@ -173,12 +171,6 @@ jobs:
             }
 
             const payload = { owner, repo, issue_number: number, body: body.join('\n') };
-            try {
-              await github.rest.issues.createComment(payload);
-            } catch (error) {
-              // Bot app without access to this kind of item: post as github-actions[bot].
-              if (![403, 404].includes(error.status)) throw error;
-              core.warning(`Check Bot could not comment (${error.status}); using github-actions[bot].`);
-              await getOctokit(process.env.ACTIONS_TOKEN).rest.issues.createComment(payload);
-            }
+            // Posted as the Check Bot only; never as github-actions[bot].
+            await github.rest.issues.createComment(payload);
             core.info(`Welcomed ${mention(people)} on #${number}`);

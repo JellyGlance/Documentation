@@ -29,6 +29,7 @@ jobs:
           bot-name: JellyGlance Security Bot
           app-id: ${{ secrets.SECURITY_BOT_APP_ID }}
           private-key: ${{ secrets.SECURITY_BOT_PRIVATE_KEY }}
+          required: "false"
 
       - name: Delete merged head branch
         if: steps.bot.outputs.using-bot == 'true'
