@@ -12,6 +12,14 @@ That file matches the spec published with these docs. On a running JellyGlance, 
 
 Open **Settings → API Key** and create a widgets-only key for read-only widgets. Send it as the `x-api-token` header. Use a widgets-write key only when you intentionally need supported write actions; full keys have broader access.
 
+A key can have an optional expiry date, set when you create or edit it. The key stops working after the end of that day; clear the date to keep it indefinitely. Requests with an expired key get `401` with the code `expired_api_key`:
+
+```json
+{ "message": "This API key has expired", "code": "expired_api_key" }
+```
+
+The other `401` codes are `invalid_api_key` (no saved key matches) and `no_api_keys` (the server has no keys yet). Check the `code` field to tell them apart in scripts.
+
 Keep tokens out of browser-visible URLs and public repositories. The in-app API explorer and `/swagger-ui` show the API exposed by your running version.
 
 ## Set up a local shell
@@ -103,7 +111,7 @@ Expect `active`, `stalled`, `total`, an `items` list, and other metadata supplie
 
 === "Homarr"
 
-    Import the [Homarr overview widget](../widgets/jellyglance-homarr.json), replace the example host, and add your token after import. The exported JSON intentionally does not carry your secret.
+    Import the [Homarr overview widget](../widgets/jellyglance-homarr.json), or export it from **Settings → Homarr & Homepage** with your host already filled in. Replace the example host if needed and add your token after import. The exported JSON intentionally does not carry your secret.
 
 === "Custom script"
 
@@ -119,6 +127,7 @@ unset JELLYGLANCE_TOKEN
 
 | Result | Check |
 | --- | --- |
+| `401` with `expired_api_key` | The key passed its expiry date. Set a new date or create a new key in **Settings → API Key** |
 | `401` / `403` | Token, correct `x-api-token` header, key scope, and proxy access policy |
 | `404` | Correct application host, route, and any base path |
 | HTML instead of JSON | Proxy login page, wrong URL, or redirected request |

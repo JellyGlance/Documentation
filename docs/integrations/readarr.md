@@ -56,6 +56,16 @@ Open **Calendar** and compare an upcoming book with Readarr. Readarr shares that
 
 Quality profiles, root folders, and indexers stay in Readarr. [Servarr documents API keys under General → Security](https://wiki.servarr.com/readarr/settings#security).
 
+## More than one instance {#multiple-instances}
+
+You can connect more than one Readarr. The first connected Readarr stays the default.
+
+1. On **Settings → Integrations → Arr Apps**, select **Add instance** and choose **Readarr** as the **App type**.
+2. Give the new card a **Name** and, optionally, comma-separated **Tags**.
+3. Enter its URL and API key, run the connection test, and save.
+
+Releases record which instance they came from. **Calendar** shows an instance filter once two of the same Arr app are connected or any tags are set. The **Arr instances** panel on **Automation Health** lists each Readarr with its version, health warnings, and free space per root folder. Request routing and the overlap comparison cover Sonarr and Radarr only.
+
 ## Common connection problems
 
 | Symptom | Next check |

@@ -56,6 +56,22 @@ Open **Calendar** and compare an upcoming movie with Radarr. A successful connec
 
 JellyGlance reads service data; configure quality profiles, root folders, indexers, and download clients in Radarr itself. [Servarr documents API keys under General → Security](https://github.com/Servarr/Wiki/blob/master/radarr/settings.md).
 
+## More than one instance {#multiple-instances}
+
+Run a second Radarr, for example one for 4K or anime, as its own instance. Existing single-instance setups keep working: the first connected Radarr stays the default.
+
+1. On **Settings → Integrations → Arr Apps**, select **Add instance** and choose **Radarr** as the **App type**.
+2. Give the new card a **Name**, such as `Radarr 4K`. The name is shown on the card and around JellyGlance.
+3. Optionally enter **Tags**, comma separated, such as `4k` or `anime`.
+4. Enter its URL and API key, run the connection test, and save.
+
+With two or more instances connected:
+
+- **Calendar** shows an instance filter once two of the same Arr app are connected or any tags are set. Choose **All instances**, one instance by name, or a tag such as **Tagged 4k**. The choice is kept with your saved calendar defaults.
+- **Requests → Rules → Smart routing**: a routing rule's **Send to** picks which Radarr and root folder gets matching movie requests, and **4K request** files it as a 4K request. **Seerr default** leaves the choice to Seerr. The list comes from the Radarr servers set up in Jellyseerr or Overseerr, so add each instance there too. A server or folder picked by hand on the request form still wins, and so does a person's own folder. The routing log records where each request was sent.
+- **Automation Health** has an **Arr instances** panel: one card per instance with its version, tags, health warnings, and free space per root folder. **Check again** refreshes it. An instance whose saved key is missing or can no longer be read is listed with that problem rather than hidden.
+- **Compare Radarr instances** appears in the same panel. Select **Compare** to see titles in more than one instance, titles in only one, and titles monitored in one but not another. Titles are matched by TMDB ID; each list shows the first 200 titles.
+
 ## Common connection problems
 
 | Symptom | Next check |

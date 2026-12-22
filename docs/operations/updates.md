@@ -54,7 +54,19 @@ Read the [application release notes](https://github.com/JellyGlance/Server/relea
 
 First inspect the application and database logs. Connection errors or missing environment values may be configuration problems rather than a broken image.
 
-If you need to return to an older version:
+### Roll back from the Backups page
+
+When the server starts on a version it has not run before, it saves a database safety copy before the migrations run. While that copy exists, the **Backups** page (**Settings → Backup**) shows the upgrade notice with **Roll back to <version>**:
+
+1. Choose **Roll back to <version>**, type `ROLLBACK` and confirm. The database goes back to how it was before the upgrade; anything changed since then is lost. A safety copy of the current database is saved first.
+2. Change the image tag (or install) to that version and restart JellyGlance. The newer version should not keep running on the older database.
+3. Work through [Verify the update](#verify-the-update).
+
+Starting the newer version again later is a fresh upgrade, with a new safety copy. The safety copy is not made when `JG_UPGRADE_BACKUP=0` is set, or when it could not be saved; the upgrade notice on the Backups page says so. In that case, use the manual route below.
+
+### Roll back by hand
+
+If the one-click rollback isn't available, or you need to return to an older version some other way:
 
 1. Stop the failing app with `docker compose stop jellyglance`.
 2. Preserve its logs and current data for diagnosis.

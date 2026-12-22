@@ -109,6 +109,7 @@ nav:
           - Companion apps: integrations/companion-apps.md
       - History and email:
           - History imports: integrations/imports.md
+          - Letterboxd: integrations/letterboxd.md
           - Newsletter: integrations/newsletter.md
   - Using JellyGlance:
       - Dashboard and kiosk: guide/dashboard.md

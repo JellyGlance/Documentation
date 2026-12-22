@@ -57,7 +57,7 @@ Full sync is more work than a targeted refresh. Do not repeatedly launch full sy
 4. Avoid overlapping expensive syncs, imports, and backups.
 5. Review execution duration and failures after the next scheduled run.
 
-There is no universal interval suitable for every server. Use the values shown by your running version and adjust based on observed load. The current backup implementation retains only five JSON files locally; see [backup retention](../operations/backup-restore.md#scheduling-and-retention).
+There is no universal interval suitable for every server. Use the values shown by your running version and adjust based on observed load. How many backups are kept depends on the backup type and schedule; see [backup retention](../operations/backup-restore.md#scheduling-and-retention).
 
 ## Application tasks versus Jellyfin jobs
 

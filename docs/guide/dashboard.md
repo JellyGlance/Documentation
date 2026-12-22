@@ -21,6 +21,10 @@ The numbered markers link to the explanations below. Screenshots show an example
 
 The sidebar opens library, activity, user, and operational pages. Integration-specific pages appear when configured, and role permissions affect what each user can access. Household users use My Glance rather than admin Home.
 
+#### My Glance {#my-glance}
+
+My Glance is each person's own page. Each person with My Glance access can link their Letterboxd profile on the **Letterboxd** card there to see their diary and friends' reviews. Once linked, the **Friends are watching** rail lists films the people they follow logged in the last 30 days that are already in the library, leaving out films they logged themselves. See [Letterboxd](../integrations/letterboxd.md).
+
 ### 2. Edit widgets {#edit-widgets}
 
 Select **Edit widgets** at the top right of Home.

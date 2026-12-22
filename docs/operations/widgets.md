@@ -2,11 +2,15 @@
 
 JellyGlance stays the command center. Homepage and Homarr poll compact JSON instead of scraping the UI.
 
-Create a key in **Settings → API Key**. The same page (and the list below) can copy or download Homarr widgets, a Homepage YAML pack, and a curl command. Homarr never puts the key in the export — paste it after import as header `x-api-token`.
+Create a key in **Settings → API Key**, then open **Settings → Homarr & Homepage** to export widgets. That page covers all 36 widgets: pick the **Glance URL** your dashboard reaches JellyGlance on, then copy or download each Homarr JSON file, the Homepage YAML, or a curl command. Filter the list by group, and **Preview** any widget as a Small, Wide, or Tall tile with live data. The files are also listed below. Homarr never puts the key in the export — paste it after import as header `x-api-token`.
 
-New keys default to **widgets-only**: they may GET compact widget routes. Opt into **widgets-write** when a key also needs to POST session, download, request, or repair actions. Full keys keep the previous `/api` behaviour. Existing keys stay full until you change them. The same page shows last-used time for each key.
+New keys default to **widgets-only**: they may GET compact widget routes. Opt into **Widgets + write** when a key also needs to POST session, download, request, or repair actions. Full keys keep the previous `/api` behaviour. Existing keys stay full until you change them. The API Key page shows last-used time for each key.
 
-Interactive docs live in the Glance app at **Settings → API Key**. Try widget routes with your session, or authorize Swagger with **apiKey** (`x-api-token`) and open the **Widgets** tag. The standalone spec UI is also at `/swagger-ui`. `/swagger` redirects there.
+A key can have an optional expiry date, set when you create or edit it. The key stops working after the end of that day; clear the date to keep it indefinitely. A dashboard that sends an expired key gets `401` with the code `expired_api_key`.
+
+Over plain HTTP (a LAN IP or a `.local` name) browsers block the clipboard. A newly created key is then shown in full in a selected, read-only field, so you can copy it by hand with Ctrl+C (Cmd+C on Mac) or a long press. Existing keys open in the same field if **Copy key** cannot reach the clipboard.
+
+Interactive docs live in the Glance app at **Settings → API Key**. Try widget routes with your session, or authorize Swagger with **apiKey** (`x-api-token`) and open the **Widgets** tag. The standalone spec UI is also at `/swagger-ui`. `/swagger` in the app opens the API Key page.
 
 Do not put the key in a public iframe URL if the dashboard is on the internet. Prefer a LAN call from Homepage or Homarr.
 
@@ -77,13 +81,24 @@ curl -H "x-api-token: YOUR_KEY" http://jellyglance:3000/api/widgets/homepage
 
 ## Homarr
 
-1. Create a key in **Settings → API Key**.
-2. Download a JSON from that page, or use the files under `/widgets/`.
+1. Create a key in **Settings → API Key**. Use **Widgets + write** if you want the action buttons.
+2. Download a JSON from **Settings → Homarr & Homepage**, or use the files in the table below.
 3. In Homarr: **Management → Custom Widgets → Import**.
-4. Edit the URL if Glance is not `http://jellyglance:3000`.
+4. Edit the source base URL if Glance is not `http://jellyglance:3000`. Files exported from the app already use the **Glance URL** you picked.
 5. Paste the Glance API key. Auth type is already `apiKeyHeader` / `x-api-token`.
 
-The JSON uses Homarr **Custom JSX** so each widget has a Glance header, colored stat cards, tables, or item lists. Homarr still owns the board chrome.
+The files use Homarr's `homarr-custom-widget-v2` format: one JellyGlance source, plus named requests for the data and any actions. Each widget has a Glance banner header, a status badge, stat tiles, tables, or item lists, laid out for small, wide, and tall tiles. Homarr still owns the board chrome.
+
+Some widgets have action buttons. They only work with a **Widgets + write** (or full) key; a widgets-only key gets `403`.
+
+| Widget | Actions |
+| --- | --- |
+| Now playing | Pause, Resume, and Stop (Stop asks for confirmation) |
+| Downloads, Queue list, Stitched queue | Pause and Resume |
+| Requests | Approve, Decline, and Retry (Approve and Decline ask for confirmation) |
+| Repair | Refresh the item in Jellyfin |
+
+Action buttons run from Homarr only, not from the in-app preview.
 
 | Widget | File | Source |
 | --- | --- | --- |
@@ -100,7 +115,7 @@ The JSON uses Homarr **Custom JSX** so each widget has a Glance header, colored 
 | Libraries | [jellyglance-homarr-libraries.json](../widgets/jellyglance-homarr-libraries.json) | `/api/widgets/libraries` |
 | Recently added | [jellyglance-homarr-recent.json](../widgets/jellyglance-homarr-recent.json) | `/api/widgets/recent` |
 | Repair | [jellyglance-homarr-repair.json](../widgets/jellyglance-homarr-repair.json) | `/api/widgets/repair` |
-| Item glance | [jellyglance-homarr-item.json](../widgets/jellyglance-homarr-item.json) | `/api/item-glance/ITEM_ID` |
+| Item glance | [jellyglance-homarr-item.json](../widgets/jellyglance-homarr-item.json) | `/api/item-glance/:id` |
 | Downloads | [jellyglance-homarr-downloads.json](../widgets/jellyglance-homarr-downloads.json) | `/api/widgets/downloads` |
 | Stalled | [jellyglance-homarr-stalled.json](../widgets/jellyglance-homarr-stalled.json) | `/api/widgets/stalled` |
 | Queue list | [jellyglance-homarr-queue.json](../widgets/jellyglance-homarr-queue.json) | `/api/widgets/downloads` |
@@ -124,7 +139,7 @@ The JSON uses Homarr **Custom JSX** so each widget has a Glance header, colored 
 | Jellyfin jobs | [jellyglance-homarr-jellyfin-jobs.json](../widgets/jellyglance-homarr-jellyfin-jobs.json) | `/api/widgets/jellyfin-jobs` |
 | Newsletter | [jellyglance-homarr-newsletter.json](../widgets/jellyglance-homarr-newsletter.json) | `/api/widgets/newsletter` |
 
-After importing **Item glance**, replace `ITEM_ID` in the widget URL with a Jellyfin item id.
+After importing **Item glance**, set the **Jellyfin item ID** option in Homarr's widget options to the id from the item's Jellyfin URL. The in-app preview cannot show this widget because it needs an item id.
 
 Disconnected integrations return zeros or empty lists. `GET /api/widgets/requests` and `GET /api/widgets/issues` call Seerr live. The homepage snapshot does not.
 
@@ -218,6 +233,12 @@ The same `x-api-token` header works on the rest of `/api`. Compact widget source
 | `GET /api/widgets/jobs` | Latest Glance task runs |
 | `GET /api/widgets/jellyfin-jobs` | Live Jellyfin scheduled tasks |
 | `GET /api/widgets/newsletter` | Last newsletter send and next digest |
+| `GET /api/widgets/cleanuparr` | Cleanuparr strikes, removals, and health (no Homarr file yet) |
+| `POST /api/widgets/sessions/stop` | Stop a live session (Widgets + write) |
+| `POST /api/widgets/sessions/pause` | Pause or resume a live session with `{ sessionId, paused }` (Widgets + write) |
+| `POST /api/widgets/downloads/pause` | Pause or resume a download (Widgets + write) |
+| `POST /api/widgets/requests/actions` | Approve, decline, or retry a Seerr request (Widgets + write) |
+| `POST /api/widgets/repair/refresh` | Refresh a Jellyfin item (Widgets + write) |
 | `GET /api/ops-digest` | `{ ok, count, items[] }` |
 | `GET /api/library-storage` | Per-library bytes plus `totalLabel` |
 | `GET /api/downloads/stitched` | Queue items matched to Seerr requests |
