@@ -77,6 +77,8 @@ jobs:
           BOT_LOGIN: jellyglance-security-bot[bot]
           SELF_JOB_NAME: Auto-merge Security Bot PRs
           SELF_WORKFLOW_PATH: .github/workflows/automerge-security-bot.yml
+          # Welcome skips bot authors and never gates code, so its outcome is ignored.
+          IGNORED_WORKFLOW_PATHS: .github/workflows/welcome.yml
           REQUIRED_WORKFLOWS: CI,Security,Documentation
           MERGE_METHOD: merge
         with:
@@ -85,6 +87,7 @@ jobs:
             const botLogin = process.env.BOT_LOGIN;
             const selfJob = process.env.SELF_JOB_NAME;
             const selfPath = process.env.SELF_WORKFLOW_PATH;
+            const skipPaths = [selfPath, ...process.env.IGNORED_WORKFLOW_PATHS.split(',').map((s) => s.trim()).filter(Boolean)];
             const requiredWorkflows = process.env.REQUIRED_WORKFLOWS.split(',').map((s) => s.trim()).filter(Boolean);
             const titleRe = /^chore(\(.+\))?!?:/;
             const okConclusions = new Set(['success', 'neutral', 'skipped']);
@@ -148,11 +151,11 @@ jobs:
                 }
               }
 
-              // 3. Actions workflow runs for this SHA (latest per workflow + event), excluding this workflow.
+              // 3. Actions workflow runs for this SHA (latest per workflow + event), excluding this workflow and IGNORED_WORKFLOW_PATHS.
               const wfRuns = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, { owner, repo, head_sha: sha, per_page: 100 });
               const latest = new Map();
               for (const r of wfRuns) {
-                if (r.path === selfPath || (r.path || '').startsWith(`${selfPath}@`)) continue;
+                if (skipPaths.some((p) => r.path === p || (r.path || '').startsWith(`${p}@`))) continue;
                 const key = `${r.workflow_id}:${r.event}`;
                 const prev = latest.get(key);
                 if (!prev || r.id > prev.id) latest.set(key, r);
