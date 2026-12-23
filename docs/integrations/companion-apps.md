@@ -3,7 +3,7 @@
 !!! tip "Looking for the Android app?"
     This page covers server-side tools that run alongside JellyGlance. For the JellyGlance Companion app for Android, see [Android app](../guide/android-app.md).
 
-Unpackerr, Kometa, Notifiarr, Recyclarr, and autobrr connect from **Settings → Integrations → 3rd Party Apps**. JellyGlance health-checks them and, for autobrr, shows recent filter hits. It does not edit their rules.
+Unpackerr, Kometa, Notifiarr, Recyclarr, and autobrr connect from **Settings → Integrations → 3rd party apps**. JellyGlance health-checks them and, for autobrr, shows recent filter hits. It does not edit their rules.
 
 ## ![Unpackerr](../icons/brands/unpackerr.webp){ .page-brand } Unpackerr {#unpackerr}
 
