@@ -36,7 +36,7 @@ See Cleanuparr's strikes, removals, cleaned downloads, and download client and a
 
 ## Configure JellyGlance
 
-1. Open **Settings → Integrations → 3rd Party Apps**. Enable **Cleanuparr**.
+1. Open **Settings → Integrations → 3rd party apps**. Enable **Cleanuparr**.
 2. Enter the base URL.
 3. Paste the API key. It is sent as `X-Api-Key`.
 4. Run the connection test. It reads Cleanuparr's stats API at `/api/v2/stats`.

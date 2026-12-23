@@ -27,5 +27,7 @@ Soft hints flag titles worth a second look:
 
 Titles added in the last 90 days never get a hint.
 
+To compare and remove the extra copies, use [Duplicates](collections-and-cleanup.md#duplicates). To act on stale titles, set up [cleanup rules](collections-and-cleanup.md#cleanup-rules).
+
 !!! tip "Nothing is deleted here"
-    Storage by library is read-only. Remove media in Jellyfin, the arr apps or [Maintainerr](../integrations/maintainerr.md).
+    Storage by library is read-only. Remove media in Jellyfin, the arr apps, [Maintainerr](../integrations/maintainerr.md) or JellyGlance's own [cleanup rules](collections-and-cleanup.md#cleanup-rules).

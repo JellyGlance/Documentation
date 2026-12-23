@@ -36,7 +36,7 @@ Create, copy, open, and remove Jellyfin invite links from JellyGlance.
 
 ## Configure JellyGlance
 
-1. Open **Settings → Integrations → 3rd Party Apps**. Enable **Wizarr**.
+1. Open **Settings → Integrations → 3rd party apps**. Enable **Wizarr**.
 2. Enter the base URL and API key. Both are required.
 3. Run the connection test. A successful test reports invite and user counts from Wizarr.
 4. Save the integration.

@@ -69,7 +69,7 @@ Once the media server is connected, the most useful follow-up configuration live
 
 | Settings Area | What It Controls |
 | --- | --- |
-| Integrations | Media server (Jellyfin or Emby), 3rd Party Apps, Seerr apps, Arr apps, download clients, health checks, and integration event sources |
+| Integrations | Media server (Jellyfin or Emby), 3rd party apps, Seerr apps, Arr apps, download clients, health checks, and integration event sources |
 | Tasks | Manual and scheduled sync jobs for the media server, calendar, downloads, health checks, and backups |
 | Webhooks | One or many webhook destinations with event toggles, test delivery, delivery history, and notification cards that can match the web UI theme or use a default card style |
 | API Key | Create tokens (widgets-only, widgets-write, or full), then copy Homarr widgets or the Homepage YAML pack. The same page can try widget routes in Swagger |
@@ -87,7 +87,7 @@ After the first Jellyfin sync, these areas are worth opening first:
 | Page | Why It Matters |
 | --- | --- |
 | Home | Reorder sections, hide noise, choose a preset, pin important widgets, switch density, tune alert rules, or open `/home/kiosk` for a wall display. Family presets surface Watch tonight from household continue watching, shared watchlists, and unfinished titles. |
-| Settings > Integrations > 3rd Party Apps | Connect Wizarr, Tdarr, Maintainerr, Audiobookshelf, or the companion health checks for invites, transcodes, cleanup, and audiobooks. |
+| Settings > Integrations > 3rd party apps | Connect Wizarr, Tdarr, Maintainerr, Audiobookshelf, or the companion health checks for invites, transcodes, cleanup, and audiobooks. |
 | Requests | Connect Jellyseerr or Overseerr to review request cards, posters, availability, requester info, status filters, and actions. |
 | Downloads | Connect qBittorrent, Transmission, Deluge, SABnzbd, NZBGet, or rTorrent for live queues, add, pause, and remove. |
 | Active Transcodes | Connect Tdarr to monitor active, queued, and historical transcode work with progress and media artwork. |
@@ -103,7 +103,7 @@ After the first Jellyfin sync, these areas are worth opening first:
 JellyGlance can connect to:
 
 - Jellyfin or Emby for media, users, sessions, activity, and artwork
-- Wizarr, Tdarr, Maintainerr, Audiobookshelf, Unpackerr, Kometa, Notifiarr, Recyclarr, and autobrr under **3rd Party Apps**
+- Wizarr, Tdarr, Maintainerr, Audiobookshelf, Unpackerr, Kometa, Notifiarr, Recyclarr, and autobrr under **3rd party apps**
 - Tautulli and Jellystat backup files, Trakt accounts, and media-server play state for watch history
 - Jellyseerr and Overseerr for media requests and availability checks
 - Sonarr, Radarr, Lidarr, and Readarr for release calendars; Bazarr and Prowlarr for automation health; SickChill for TV health only (not calendar sync)

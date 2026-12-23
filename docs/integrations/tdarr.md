@@ -36,7 +36,7 @@ Track active transcodes, the queue, history, artwork, and live progress.
 
 ## Configure JellyGlance
 
-1. Open **Settings → Integrations → 3rd Party Apps**. Enable **Tdarr**.
+1. Open **Settings → Integrations → 3rd party apps**. Enable **Tdarr**.
 2. Enter the server URL.
 3. If Tdarr has an API key enabled, paste it. The field is optional when Tdarr allows unauthenticated API access.
 4. Run the connection test. A successful test reports queued, processed, and errored counts.

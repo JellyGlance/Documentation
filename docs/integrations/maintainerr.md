@@ -36,7 +36,7 @@ Watch cleanup collections, scheduled actions, recent activity, and reclaimable s
 
 ## Configure JellyGlance
 
-1. Open **Settings → Integrations → 3rd Party Apps**. Enable **Maintainerr**.
+1. Open **Settings → Integrations → 3rd party apps**. Enable **Maintainerr**.
 2. Enter the base URL.
 3. Paste the API key when Maintainerr requires one. A key that already starts with `Bearer` is sent as-is.
 4. Run the connection test. A successful test reports that Maintainerr health is up.

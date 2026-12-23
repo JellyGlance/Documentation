@@ -21,7 +21,7 @@ Connect Jellyfin or Emby first, then add the services you use. Browse by categor
 
 **Start with Jellyfin or Emby** <span class="directory-badge">Required connection</span>
 
-Connect one media server during [first setup](guide/getting-started.md#first-setup). JellyGlance can auto-detect which one the URL belongs to. Optional Requests, Downloads, Transcodes, and Invites pages appear when their services are configured.
+Connect one media server during [first setup](guide/getting-started.md#first-setup). JellyGlance can auto-detect which one the URL belongs to. Optional Requests, Downloads, Transcodes, and Invites pages appear when their services are configured. See [using the Integrations page](#integrations-page) for adding apps, health checks, and outage alerts.
 
 </div>
 
@@ -109,7 +109,7 @@ The other supported media server. Emby signs in with a username and password. It
 
 <p class="directory-caption">Invites, transcodes & housekeeping</p>
 
-3rd party apps live under <strong>Settings &gt; Integrations &gt; 3rd Party Apps</strong>. They cover invites, transcodes, cleanup, audiobooks, and health checks for the rest of the stack. SickChill stays with the Arr apps as a TV alternative.
+3rd party apps live under <strong>Settings &gt; Integrations &gt; 3rd party apps</strong>. They cover invites, transcodes, cleanup, audiobooks, and health checks for the rest of the stack. SickChill stays with the Arr apps as a TV alternative.
 
 <div class="integration-cards" markdown="1">
 
@@ -124,7 +124,7 @@ Create, copy, open, sync, and manage invite links directly from JellyGlance.
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - Base URL and API key. Both are required.
 - Test the connection, then save.
@@ -149,7 +149,7 @@ Track active transcodes, queued jobs, history, artwork, conversion details, and 
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - Tdarr server URL, usually port `8266`. API key is optional unless Tdarr requires one.
 - Test the connection, then save.
@@ -174,7 +174,7 @@ Monitor cleanup collections, scheduled actions, recent activity, storage state, 
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - Base URL. API key is optional unless Maintainerr requires one.
 - Test the connection, then save.
@@ -199,7 +199,7 @@ See Cleanuparr strikes, removals, cleaned downloads, and client and arr health o
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - Base URL and API key. Include Cleanuparr's `BASE_PATH` if you set one.
 - Test checks `/api/v2/stats`, then save.
@@ -224,7 +224,7 @@ Connect the Unpackerr URL so Glance can health-check extract status next to the 
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - URL that answers HTTP. API key is optional.
 - Test confirms the URL responded. Extract rules stay in Unpackerr.
@@ -248,7 +248,7 @@ Ping Kometa as a connected overlay/collection service. Status appears on item gl
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - URL that answers HTTP. API key is optional.
 - A successful ping shows Kometa as connected on item glance.
@@ -272,7 +272,7 @@ Health-only. Connect the Notifiarr API so Glance can confirm the client is reach
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - API key is required. URL defaults to `https://notifiarr.com` for the hosted service.
 - Test confirms the Notifiarr API accepted the key.
@@ -296,7 +296,7 @@ Health-only ping for a Recyclarr URL. Glance does not edit quality profiles.
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - URL that answers HTTP. API key is optional.
 - Glance only pings that URL. It does not edit quality profiles.
@@ -320,7 +320,7 @@ Filter hits appear on Downloads next to the client queue. Glance does not config
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - Base URL and API token. Both are required. Default port is `7474`.
 - Recent filter hits show on **Downloads**. Filters stay in autobrr.
@@ -344,7 +344,7 @@ Show who is listening, recent sessions, and newly added audiobooks.
 <details class="integration-setup" markdown="1">
 <summary>Configuration details</summary>
 
-**Open:** Settings → Integrations → 3rd Party Apps
+**Open:** Settings → Integrations → 3rd party apps
 
 - Base URL and an Audiobookshelf API token. Both are required.
 - Create the token under Audiobookshelf **Settings → Users**.
@@ -1082,6 +1082,63 @@ Newsletter content includes recently added media, weekly watch stats, active vie
 
 </section>
 
+## Using the Integrations page {#integrations-page}
+
+**Open:** Settings → Integrations
+
+The page opens with a summary of every app: **Connected**, **Needs attention**, **Not configured**, and the total number of connectors. Below it, tabs group the apps by what they do: **Media Server**, **Arr Apps**, **Seerr Apps**, **Download Clients**, **3rd party apps**, and **Metadata**. Each tab shows how many apps it has set up. When some of them need attention, the tab shows that number instead.
+
+The list tabs share the same layout:
+
+- A search box (**Search by name or address**) and status chips: **All**, **Connected**, **Needs attention**, **Not configured**.
+- One row per app with its **Address**, **Status**, and **Health**. Configured apps are listed first.
+- **Test all**, **Export**, and **Import** buttons. **Test all** tests every connected app. Export and import move your integration settings as a JSON file.
+
+**Arr Apps** splits into **Library automation** (Sonarr, Radarr, Lidarr, Readarr), **Indexers and subtitles** (Prowlarr, Bazarr), and **TV alternative** (SickChill). **3rd party apps** splits into Media and transcoding, Users and invites, Cleanup, Arr helpers, and Audiobooks. Each group shows how many of its apps are connected. **Metadata** holds the TMDB, Trakt, and Letterboxd settings.
+
+An app counts as **Needs attention** when it has an address but isn't answering, or when its most recent health check failed. It no longer keeps an old **Connected** badge after a check fails.
+
+### Add and test an integration {#add-an-integration}
+
+1. Open the tab for the app.
+2. For an app already in the list, select **Set up** on its row. To add another Sonarr, Radarr, Lidarr, Readarr, Prowlarr, or Bazarr, use **Add instance** on **Arr Apps**. To add a download client, use **Add client** on **Download Clients**. You can add the same client more than once.
+3. Enter the **URL**, including `http://` or `https://` and the port. Add the API key, or the username and password for clients that use them. Keys are stored encrypted on the server.
+4. Optionally give the instance a **Name**, which helps when you run more than one. Arr instances can also have **Tags** such as `4k` or `anime` to filter the calendar. For Bazarr, **Serves** sets which Sonarr and Radarr it handles.
+5. Select **Test connection** to check the details without saving, then **Save**.
+
+To change a saved app, use **Edit** or the **Test** button on its row. When a key is already saved, leave the key field blank to keep it. **Remove**, then **Yes, remove**, deletes an added instance's or client's settings from JellyGlance. The app itself is not touched.
+
+### Health checks {#integration-health}
+
+Every **Save** runs a health check straight away and records it in the app's health history. The row then shows the result. A failed check reads `Saved, but health check failed:` followed by the reason.
+
+The **Health** column shows a small strip of recent checks, with the percentage that passed and when the app was last checked. If the latest check failed, it shows **Failing since** and the time it started failing. Open the health cell to see **Recent checks**: the last few results, each with its time and message. Before any check has run, the row shows **No checks yet**.
+
+Separately, JellyGlance checks every configured app's address every five minutes. The **Recent checks** panel also shows uptime from these checks for the last 30 days, for example `Up 99.6% over 30 days · 2 outages · 1 this week · longest 25 m`. An outage is two or more failed checks in a row.
+
+### App outage alerts {#outage-alerts}
+
+When Jellyfin or a configured app fails two of the five-minute checks in a row after being up, JellyGlance sends one alert. It sends another when the app answers again. If several apps go down in the same check, you get one message that lists them all, not one per app.
+
+Alerts are delivered in two places:
+
+- **In JellyGlance**, as notifications in the **App outages** category under **Settings → Notifications**. This category is on by default.
+- **Through webhooks** that have the **Integration health warning** event enabled. No extra setup is needed for webhooks that already receive that event.
+
+See [notifications and webhooks](operations/notifications.md#built-in-alerts) for how to choose and route these alerts.
+
+### Saved keys that can no longer be read {#unreadable-keys}
+
+Saved integration keys are encrypted with `INTEGRATION_SECRET_KEY`, or with `JWT_SECRET` when that is not set. If either value changes, the keys saved before the change can no longer be decrypted. JellyGlance never overwrites those keys. Instead:
+
+- The affected rows show **Key needed** and count as **Needs attention**.
+- The attention strip at the top of the list says that some saved API keys can no longer be read, usually because `JWT_SECRET` or `INTEGRATION_SECRET_KEY` changed.
+- **Settings → Health** shows a failing **Saved API keys** check that names the affected apps. The server log also lists them at startup.
+
+To fix it, select **Re-enter keys** in the attention strip. The **Re-enter saved keys** form lists every affected app. Paste each API key or password, leave a field empty to skip that app, then select **Save and test**. The keys are saved encrypted and every app is tested again. You can also enter a key by editing each app marked **Key needed**.
+
+!!! tip "Keep the keys readable"
+    Set `INTEGRATION_SECRET_KEY` once and keep it stable, so a later `JWT_SECRET` change doesn't affect saved keys. See [configuration](reference/configuration.md#secrets-and-backups).
 
 ## Access and background jobs {#access-and-jobs}
 
@@ -1107,7 +1164,8 @@ OIDC login uses an external identity provider and matches the identity to a Jell
 | Integration Sync | Refreshes connected integration status |
 | Arr Calendar Sync | Pulls release calendar data from Sonarr, Radarr, Lidarr, and Readarr |
 | Download Queue Sync | Pulls active download queues from connected clients |
-| Integration Health Check | Tests connected integration health and updates health history |
+| Integration Health Check | Sends an integration health warning to webhooks when apps still need setup or testing, plus the ops digest |
+| Newsletter Campaigns | Every five minutes, sends campaigns that are due and any automatic emails that are switched on |
 | Webhook Health Check | Sends a test event through enabled task webhooks and records delivery status |
 | Backup JellyGlance | Creates a JellyGlance backup |
 | Refresh Dashboard Stats | Refreshes cached dashboard and statistics views |

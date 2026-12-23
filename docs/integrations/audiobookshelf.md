@@ -36,7 +36,7 @@ Show who is listening, recent sessions, and newly added audiobooks.
 
 ## Configure JellyGlance
 
-1. Open **Settings → Integrations → 3rd Party Apps**. Enable **Audiobookshelf**.
+1. Open **Settings → Integrations → 3rd party apps**. Enable **Audiobookshelf**.
 2. Enter the base URL.
 3. Paste the API token into the API token field. Do not include the word `Bearer`.
 4. Run the connection test. A successful test reports the server version and library count.
