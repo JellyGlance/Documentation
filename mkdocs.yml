@@ -116,6 +116,8 @@ nav:
       - Blobbo: guide/blobbo.md
       - Statistics and insights: guide/statistics.md
       - Libraries and storage: guide/libraries.md
+      - Collections and cleanup: guide/collections-and-cleanup.md
+      - Requests: guide/requests.md
       - Server tools: guide/server-tools.md
       - Notifications: operations/notifications.md
       - Dashboard widgets: operations/widgets.md
