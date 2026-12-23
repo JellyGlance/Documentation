@@ -4,7 +4,9 @@ JellyGlance stays the command center. Homepage and Homarr poll compact JSON inst
 
 Create a key in **Settings → API Key**, then open **Settings → Homarr & Homepage** to export widgets. That page covers all 36 widgets: pick the **Glance URL** your dashboard reaches JellyGlance on, then copy or download each Homarr JSON file, the Homepage YAML, or a curl command. Filter the list by group, and **Preview** any widget as a Small, Wide, or Tall tile with live data. The files are also listed below. Homarr never puts the key in the export — paste it after import as header `x-api-token`.
 
-New keys default to **widgets-only**: they may GET compact widget routes. Opt into **Widgets + write** when a key also needs to POST session, download, request, or repair actions. Full keys keep the previous `/api` behaviour. Existing keys stay full until you change them. The API Key page shows last-used time for each key.
+New keys default to **widgets-only**: they may `GET` (or `HEAD`) `/api/widgets` and the widget routes under it. Opt into **Widgets + write** when a key also needs the `POST` actions for sessions, downloads, requests, or repair. Full keys keep the previous `/api` behaviour. Existing keys stay full until you change them. The API Key page shows last-used time for each key.
+
+A widgets-only or Widgets + write key can only reach `/api/widgets/*`, `/api/jellyfin/status`, `/api/item-glance`, and the older `/api/ops-digest`, `/api/library-storage`, and `/api/downloads/stitched`. The older routes still work, but use `/api/widgets/*` for new widgets.
 
 A key can have an optional expiry date, set when you create or edit it. The key stops working after the end of that day; clear the date to keep it indefinitely. A dashboard that sends an expired key gets `401` with the code `expired_api_key`.
 

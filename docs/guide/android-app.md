@@ -37,7 +37,10 @@ The app offers the sign-in methods your server has turned on under **Settings �
 | Local account | Enter the JellyGlance username and password. |
 | OIDC | Not supported in the app yet. Create an API key for the phone instead (see below). |
 
-Signing in gives the app a JellyGlance session, the same kind of token the web dashboard uses. An app session lasts 7 days and renews itself: once half of it has passed, the app asks the server for a fresh one when you open the app or during a background check. The server checks your role and permissions again at each renewal, so a disabled account can't stay signed in.
+Signing in gives the app a JellyGlance session, the same kind of token the web dashboard uses. How long it lasts depends on how you signed in:
+
+- **Quick Connect or Jellyfin/Emby password:** the session lasts 7 days and renews itself. Once half of it has passed, the app asks the server for a fresh one when you open the app or during a background check. The server checks your role and permissions again at each renewal, so a disabled account can't stay signed in. (Web dashboard sessions last 12 hours.)
+- **Local account:** the session doesn't expire, so there is nothing to renew. It stops working if the server's secret changes. To sign the phone out, use **Settings → About & disconnect**.
 
 !!! note "Older servers"
     Sign-in renewal needs a JellyGlance server that supports it. Against an older server the app keeps the 12-hour session and warns you shortly before it ends.
@@ -61,8 +64,8 @@ Create keys in the web dashboard under **Settings → API Keys** (needs the **AP
 
 | Scope | What a key can do | Use it for |
 | --- | --- | --- |
-| Widgets | Read-only (`GET`) access to the widget routes: `/api/widgets` and everything under it (such as `/api/widgets/stitched`), `/api/jellyfin/status` and `/api/item-glance`. | Home-screen widgets and the tile. The safest choice for a phone. |
-| Widgets (write) | The same routes, plus `POST` on them. | Dashboard tools that also send changes to those routes. The app doesn't need it. |
+| Widgets | Read-only (`GET`/`HEAD`) access to the widget routes: `/api/widgets` and everything under it (such as `/api/widgets/stitched`), plus `/api/jellyfin/status`, `/api/item-glance` and the older `/api/ops-digest`, `/api/library-storage` and `/api/downloads/stitched`. | Home-screen widgets and the tile. The safest choice for a phone. |
+| Widgets (write) | The same routes, plus the `POST` widget actions: `/api/widgets/sessions/stop`, `/api/widgets/sessions/pause`, `/api/widgets/downloads/pause`, `/api/widgets/requests/actions` and `/api/widgets/repair/refresh`. | Dashboard tools that also send changes to those routes. The app doesn't need it. |
 | Full | Every route, with the Owner's permissions. Actions kept for the Owner or Admin role (stopping streams, approving requests) still need a signed-in account. | Only when you need the app without signing in, for example on an OIDC server. Treat it like the owner password. |
 
 A key is not tied to a person. Anyone who has a **Full** key gets the Owner's permissions, whatever account they normally use, so prefer signing in and keep keys to the Widgets scopes where you can.
@@ -169,7 +172,7 @@ Linking Jellyfin lets the app pause and resume streams and open a title in the J
 | What you see | Next check |
 | --- | --- |
 | "That address doesn't look like a JellyGlance server" | The address and base path. Open the same address in the phone's browser. |
-| Asked to sign in again | The session wasn't renewed in time (for example the app wasn't opened and no background check ran for 7 days), the account was disabled, or the server's secret changed. Against an older server without sign-in renewal, the 12-hour session ended. Sign in again. |
+| Asked to sign in again | The session wasn't renewed in time (for example the app wasn't opened and no background check ran for 7 days), the account was disabled, or the server's secret changed. Against an older server without sign-in renewal, the 12-hour session ended. Local-account sessions don't expire, so for them it's the account or the server's secret. Sign in again. |
 | "Invalid API key" or "No API keys are configured" | The key was deleted or mistyped. Create a new one under **Settings → API Keys** and paste it into the app. |
 | "You don't have permission for that" | Your role doesn't allow that action. An Owner can change it under **Users**. |
 | Certificate error after turning on self-signed certificates | The server's certificate changed. Turn the option off and on again to trust the new one. |
