@@ -25,18 +25,28 @@ The sidebar opens library, activity, user, and operational pages. Integration-sp
 
 My Glance is each person's own page. Each person with My Glance access can link their Letterboxd profile on the **Letterboxd** card there to see their diary and friends' reviews. Once linked, the **Friends are watching** rail lists films the people they follow logged in the last 30 days that are already in the library, leaving out films they logged themselves. See [Letterboxd](../integrations/letterboxd.md).
 
-### 2. Edit widgets {#edit-widgets}
+### 2. Edit Home {#edit-widgets}
 
-Select **Edit widgets** at the top right of Home.
+Select **Edit Home** at the top right of Home. An **Editing Home** bar appears and each widget gets a grip, a size control and a hide button.
 
-1. Choose a **Preset** as a starting point.
-2. Reorder sections with the drag controls and hide sections you do not need.
-3. Use **Pin top** to keep one section near the top.
-4. Adjust widget sizes and choose **Comfortable** or **Compact** density.
-5. Select a theme: Default, Darker, Neon, High contrast, or Wall display.
-6. Use **Export** to save a copy of your layout before making substantial changes.
+1. Drag a widget by its grip to move it (long-press on touch screens, or focus the grip and use Space and the arrow keys). Pull the corner to resize it.
+2. Hide a widget with its hide button; a short **Undo** prompt appears in case you change your mind.
+3. Select **Add widget** to open a list of every hidden widget, grouped (Right now, Stats, Library, and so on) and searchable. Select **Add** next to the one you want. Widgets that need an app you have not connected show **Connect … first** instead.
+4. Select **Options** to choose a **Preset**, **Pin top** one section, set **Density** to **Comfortable** or **Compact**, pick a **Theme** (Default, Darker, Neon, High contrast or Wall display), and **Export** a copy of your layout before making substantial changes.
+5. **Undo** reverses the last change, **Reset** goes back to the default layout, and **Done** leaves editing.
 
 Edits set the preset to Custom and are saved to browser local storage. Do not assume layouts automatically follow you to another browser or survive clearing site data. User and kiosk layouts use separate storage contexts.
+
+#### App health, Now listening, Collections and Space you could free {#new-widgets}
+
+These four widgets start hidden, so an existing layout does not change when you update. Add them from **Edit Home → Add widget**. They are not shown to accounts that only see their own activity.
+
+| Widget | What it shows |
+| --- | --- |
+| **App health** | One status light for Jellyfin and each connected app, with a count such as "All 6 up" or "1 of 6 down". Apps that are down are listed with their error and how long ago they failed; hover a light for its version and last failure. It rechecks every 5 minutes, or use the refresh button. |
+| **Now listening** | Who is listening on Audiobookshelf right now, with progress and time left, and the newest books and podcasts under **Newly added**. Needs [Audiobookshelf](../integrations/audiobookshelf.md) connected; listeners only appear when JellyGlance uses an Audiobookshelf admin API token. |
+| **Collections** | Each auto collection with its poster, number of titles, library and schedule (Daily, Weekly, Manual or Preview only), and when it last refreshed or whether the last run failed. **Manage** opens the Collections tab. |
+| **Space you could free** | A total of the space taken by extra copies of duplicated movies plus whatever your cleanup rules match right now, with a line for **Duplicate copies** and one per rule (marked dry run or off where that applies). **Recount** counts again. Nothing is deleted from this widget. |
 
 ### 3. Active playback {#playback}
 
@@ -44,7 +54,18 @@ The sessions area shows what Jellyfin reports as currently playing, including cl
 
 #### Session wall {#session-wall}
 
-Active Sessions has two layouts. Use the toggle beside the heading to switch between **Cards** and **Wall**. Wall shows a compact tile per stream with who is watching, the poster, progress, device, and whether it is direct playing or transcoding. The choice is remembered in this browser. When nobody is playing, the section is hidden and reappears as soon as playback starts.
+Use the toggles beside the **Active Sessions** heading to change the layout. On Home you can pick **Auto**, **Cards**, **Wall**, **List** or **Bandwidth**, and **Simple** or **Detailed** for how much each card shows; other pages offer **Cards** and **Wall**. Wall shows a compact tile per stream with who is watching, the poster, progress, device, and whether it is direct playing or transcoding. The choice is remembered in this browser. When nobody is playing, the section is hidden and reappears as soon as playback starts.
+
+#### Stop a stream with a message {#stop-with-message}
+
+Owners and Admins can stop a stream and tell the viewer why:
+
+1. Select a session card (in the Cards layout) to open its details.
+2. Select **Stop with message**.
+3. Pick a **Reason** (Server maintenance, Too many streams, Please use direct play, Account sharing) or choose **Custom message**, and edit the text if you like.
+4. Select **Confirm and stop**.
+
+The viewer's Jellyfin app shows the message with the heading "JellyGlance", and the stream stops 5 seconds later. **Stop playback** next to it stops the stream straight away without a message, and **Message** sends a message without stopping anything. These buttons do not appear on the kiosk display or for other roles. Stops are recorded in the audit log.
 
 #### Why is this transcoding? {#transcode-explainer}
 
@@ -57,6 +78,43 @@ Removing a download, re-grabbing a new copy or purging an item checks Active Ses
 ### 4. Operational alerts {#alerts}
 
 The operations area brings attention to pending requests, health checks, and backup age. The editor exposes alert thresholds such as backup days, pending requests, missing posters, stream cap, and transcode cap. **Restore alerts** clears dismissed-alert preferences.
+
+## Calendar {#calendar}
+
+**Open:** Calendar in the sidebar
+
+Calendar collects upcoming releases from Sonarr, Radarr, Lidarr and Readarr, and what has just arrived in Audiobookshelf. The header counts releases **This week**, **Upcoming** and **Missing** (monitored, past their date and not downloaded).
+
+- **Month** shows a month grid; use the arrows and **Today** to move between months. **Agenda** lists the next 45 days in order.
+- Filter by type: **All**, **TV**, **Movies**, **Music**, **Books** or **Audio** (audiobooks and podcasts). Only the types you have releases for are shown. With more than one instance of the same app, or instances with tags, a list lets you pick one instance or a tag.
+- **Hide downloaded** leaves out anything that already has a file.
+- Calendar remembers whether you last used Month or Agenda. **Save as default** makes it open with the current view, filters and **Hide downloaded**; **Reset** goes back to your saved default and **Clear** removes it. These choices are kept in this browser.
+- Movies appear on each of their release dates: **In cinemas**, **Digital release** and **Physical release**. A cinema date that passes without a file is not counted as missing; the movie only shows as missing once it is out on digital or physical.
+- Audiobookshelf books show as **Added** and podcast episodes as **New episode**.
+- Posters from Sonarr, Radarr, Lidarr and Readarr load through JellyGlance when the app has no public artwork link, so they appear even if your browser cannot reach the app. The app's API key stays on the server.
+
+Select **Sync now** to fetch the latest releases, or **Arr apps** to change the connected apps.
+
+### Subscribe from a calendar app {#calendar-subscribe}
+
+Select **Subscribe** to open **Subscribe & daily digest**. Managing it needs the Settings permission.
+
+1. Under **Calendar app subscription**, select **Create calendar link**. JellyGlance makes a private link of the form `https://glance.example.com/calendar-feed/<token>.ics`.
+2. Select **Copy** and add the link to your calendar app. In Google Calendar use **Other calendars → From URL**; in Apple Calendar use **File → New Calendar Subscription**. Outlook also works.
+3. Calendar apps refresh the feed about every hour.
+
+The token in the link is the only thing protecting it: anyone with the link can see your release list, so keep it private. **Reset link** makes a new link and stops the old one working; **Turn off** removes the link. If you subscribe from outside your network, use your public JellyGlance address (see [reverse proxy](../operations/reverse-proxy.md)).
+
+### Airing today digest {#calendar-digest}
+
+In the same dialog, **Daily "airing today" message** sends a list of what is due today to your webhooks once a day.
+
+1. Under **Settings → Webhooks**, subscribe a webhook to the **Airing today digest** event. The digest goes to every webhook subscribed to it.
+2. Back in **Subscribe & daily digest**, turn on **Send the daily digest** and choose the hour in **Send at** (server time; 08:00 by default).
+3. Leave **Include missing episodes and movies** on to add monitored releases from the last week that still have no file.
+4. Select **Send one now** to check the message arrives.
+
+See [notifications](../operations/notifications.md) for setting up webhooks.
 
 ## Kiosk display
 

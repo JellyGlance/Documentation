@@ -2,9 +2,25 @@
 
 Statistics and Insights show how your household watches: when, what and on which devices.
 
+## Compare with the previous period {#compare-periods}
+
+**Open:** Statistics → Overview
+
+Comparison is always on; there is nothing to turn on. Pick the window at the top of the page (**7**, **30** or **90**, or type a number of days and select **Apply**), and three tiles compare it with the period of the same length just before it:
+
+| Tile | What is compared |
+| --- | --- |
+| **Total plays** | Percentage change in plays, for example "+12% vs previous 30 days". If the previous period had no plays, it shows that period's count instead. |
+| **Direct play** | Change in the share of plays that direct played, in percentage points ("pts"). |
+| **Transcode** | Change in the share of plays that transcoded, in percentage points. |
+
+**Total plays** also has a small trend line of the last 12 periods of the same length, oldest on the left. Hover a point for that period's plays.
+
+Total plays counts every play in the window. Earlier versions added up only the top movies and shows, so the number may be higher than it used to be.
+
 ## Watching heat map {#heat-map}
 
-**Open:** Statistics → Play Count or Watch Duration
+**Open:** Statistics → Count or Duration
 
 The page opens with a heat map of plays by day of the week and hour of the day, in your server's time zone.
 
@@ -14,7 +30,7 @@ The page opens with a heat map of plays by day of the week and hour of the day, 
 
 ## Taste map {#taste-map}
 
-**Open:** Statistics → Taste map
+**Open:** Insights → Taste map
 
 Shows what each person watches by genre and decade, with their most watched titles.
 
@@ -23,7 +39,7 @@ Shows what each person watches by genre and decade, with their most watched titl
 
 ## Wrapped recaps {#wrapped}
 
-**Open:** Statistics → Recap
+**Open:** Insights → Recap
 
 Schedule a weekly or monthly Wrapped for any user, with top shows, hours watched and the busiest day.
 
