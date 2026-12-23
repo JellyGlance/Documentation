@@ -70,13 +70,46 @@ Send JellyGlance events to Discord, Gotify, ntfy, Telegram, or another supported
 
 | Need | Events to consider |
 | --- | --- |
-| Know when something fails | Health and task failure events |
-| Track new media | Media-added and import events |
-| Follow requests/downloads | Request changes, download completion, and download failures |
-| Confirm maintenance | Backup and task completion events |
-| Monitor access invitations | Invite-related events when Wizarr is configured |
+| Know when something fails | **Task failed**, **Integration health warning**, **Threshold alert** |
+| Track new media | **New media synced**, **Airing today digest**, **Calendar refreshed** |
+| Follow downloads | **Download added**, **Download completed**, **Download failed**, **Downloads refreshed** |
+| Confirm maintenance and backups | **Task started**, **Task completed**, **Task failed** |
+| Watch playback | **Playback started**, **Playback ended**, **Overnight playback digest** |
+| Monitor access | **New Jellyfin client**, and **Invite created**, **Invite deleted**, **Invites refreshed** when Wizarr is configured |
+| Summaries | **Ops digest** when failed jobs, stuck downloads, or webhook failures pile up, and **Leaving soon** when a cleanup rule queues titles |
 
-Available event choices come from the application's event picker. Review quiet hours and card appearance settings as well. Keep separate destinations if operational alerts and new-media notices belong in different channels.
+**Threshold alert** covers stuck downloads, low disk space, failed server jobs, and new devices. Review quiet hours and card appearance settings as well. Keep separate destinations if operational alerts and new-media notices belong in different channels.
+
+## Built-in alerts {#built-in-alerts}
+
+Some alerts reuse the events above, so a webhook that already has the event picks them up without extra setup.
+
+### App outages
+
+JellyGlance checks Jellyfin and every configured app every five minutes. When one fails two checks in a row after being up, it sends one alert. It sends another when the app is back. Several apps going down in the same check produce one message that lists them all.
+
+- **Webhooks:** delivered as the **Integration health warning** event.
+- **In JellyGlance:** shown under the **App outages** category in **Settings → Notifications**.
+
+The same **Integration health warning** event is also sent by the hourly **Integration Health Check** task when apps still need setup or testing. Per-app uptime and outage history are on the [Integrations page](../integrations.md#integration-health).
+
+### Backup results
+
+**Open:** Settings → Backup → Notifications
+
+Backups can tell you when they succeed or fail. Turn on **Tell me when a backup succeeds** or **Tell me when a backup fails**, then select **Save schedule**. Failure alerts are on by default. The settings cover scheduled and manual backups, and each message names the schedule that ran.
+
+Backup alerts are sent as **Task completed** and **Task failed** events, so at least one webhook must have the matching event enabled. Each toggle has a **Send test** button that sends a sample message and shows the result. `Not sent: no webhook listens for this event.` means no enabled webhook has that event. See [backup and restore](backup-restore.md#scheduling-and-retention) for schedules.
+
+## In-app notifications {#in-app}
+
+**Open:** Settings → Notifications
+
+These notifications appear inside JellyGlance and, if you allow them, as desktop or mobile notifications from the browser. They do not use webhooks.
+
+- **Delivery:** **In-app pop-ups (toasts inside JellyGlance)**, **Desktop notifications**, and **Mobile notifications**. Desktop and mobile notifications need browser permission and HTTPS. By default they are only sent when JellyGlance isn't in focus.
+- **What to notify about:** **Library syncs**, **Playback history sync**, **Backups**, **Tasks and maintenance**, **Downloads**, **Task errors**, **App outages**, and **Playback started**. All are on by default except **Playback started**.
+- **How much to show** and **In-app pop-ups:** choose how many notifications to show, and the pop-up screen position and display duration.
 
 ## Outbound webhook rules {#webhook-rules}
 
